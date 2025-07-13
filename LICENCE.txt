@@ -1,0 +1,16 @@
+Copyright (c) 2021–2024 [Your Name]
+
+All rights reserved.
+
+This project is provided exclusively for demonstration and portfolio purposes.
+
+You are permitted to:
+- View the source code and assets via the provided repository.
+
+You are **not** permitted to:
+- Copy or reuse the code or assets in any form.
+- Modify, adapt, or create derivative works.
+- Distribute or share any portion of the project.
+- Use the project or parts of it in commercial or personal projects.
+
+This code is not open source. No license is granted for use beyond viewing.
