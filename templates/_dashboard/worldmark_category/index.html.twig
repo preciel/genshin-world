@@ -1,0 +1,42 @@
+{% extends '_dashboard/base.html.twig' %}
+
+{% block page_content %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <p>
+            <a href="{{ path('bo_worldmark_category_new') }}">Create new</a>
+        </p>
+    {% endif %}
+
+    <table class="table" style="width: 100%;">
+        <thead>
+            <tr>
+                {#<th>Id</th>#}
+                <th>Name</th>
+                <th>Slug</th>
+                <th>SortOrder</th>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <th>actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for worldmarkCategory in worldmarksCategories %}
+            <tr>
+                {#<td>{{ worldmarkCategory.id }}</td>#}
+                <td>{{ worldmarkCategory.name }}</td>
+                <td>{{ worldmarkCategory.slug }}</td>
+                <td>{{ worldmarkCategory.sortOrder }}</td>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <td>
+                        <a href="{{ path('bo_worldmark_category_edit', {'id': worldmarkCategory.id}) }}">edit</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="{{ is_granted('ROLE_ADMIN') ? '4' : '3' }}">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

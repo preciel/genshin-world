@@ -1,0 +1,46 @@
+{% extends '_dashboard/base.html.twig' %}
+
+{% block page_content %}
+    {% if is_granted('ROLE_SENIOR') %}
+        <p>
+            <a href="{{ path('bo_worldmark_new', {'worldmarkCategoryId': worldmarkCategory.id}) }}">Create new</a>
+        </p>
+    {% endif %}
+
+    <table class="table">
+        <thead>
+            <tr>
+                {#<th>Id</th>#}
+                <th>Name</th>
+                <th>Slug</th>
+                <th>Description</th>
+                <th>SortOrder</th>
+                <th>Version</th>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <th>actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for worldmark in worldmarks %}
+            <tr>
+                {#<td>{{ worldmark.id }}</td>#}
+                <td><img {% if worldmark.icon %}data-src="{{ asset(assets.worldmark.upload_path ~ worldmark.icon) }}"{% endif %} src="{{ asset(assets.img._black_xs) }}" alt="{{ worldmark.name }}" style="height: 48px; width: auto;"> {{ worldmark.name }}</td>
+                <td>{{ worldmark.slug }}</td>
+                <td>{{ worldmark.description }}</td>
+                <td>{{ worldmark.sortOrder }}</td>
+                <td>{{ worldmark.version }}</td>
+                {% if is_granted('ROLE_SENIOR') %}
+                    <td>
+                        <a href="{{ path('bo_worldmark_edit', {'worldmarkCategoryId': worldmarkCategory.id, 'id': worldmark.id}) }}">edit</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="{{ is_granted('ROLE_SENIOR') ? '5' : '6' }}">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

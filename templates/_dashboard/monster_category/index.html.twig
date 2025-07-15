@@ -1,0 +1,40 @@
+{% extends '_dashboard/base.html.twig' %}
+
+{% block page_content %}
+    {% if is_granted('ROLE_ADMIN') %}
+        <p>
+            <a href="{{ path('bo_monster_category_new') }}">Create new</a>
+        </p>
+    {% endif %}
+
+    <table class="table">
+        <thead>
+            <tr>
+                {#<th>Id</th>#}
+                <th>Name</th>
+                <th>Slug</th>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <th>actions</th>
+                {% endif %}
+            </tr>
+        </thead>
+        <tbody>
+        {% for monsterCategory in monstersCategories %}
+            <tr>
+                {#<td>{{ monsterCategory.id }}</td>#}
+                <td>{{ monsterCategory.name }}</td>
+                <td>{{ monsterCategory.slug }}</td>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <td>
+                        <a href="{{ path('bo_monster_category_edit', {'id': monsterCategory.id}) }}">edit</a>
+                    </td>
+                {% endif %}
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="{{ is_granted('ROLE_ADMIN') ? '3' : '2' }}">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

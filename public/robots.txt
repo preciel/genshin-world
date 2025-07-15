@@ -1,0 +1,4 @@
+sitemap: https://genshin-world.com/sitemap.xml
+
+User-agent: *
+Disallow: /7f447c48

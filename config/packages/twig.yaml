@@ -1,0 +1,39 @@
+twig:
+    default_path: '%kernel.project_dir%/templates'
+    globals:
+        assets:
+            img:
+                _black: '/build/assets/static/_black.png'
+                _black_xs: '/build/assets/static/_black_xs.png'
+                _blank: '/build/assets/static/_blank.png'
+                _blank_xs: '/build/assets/static/_blank_xs.png'
+                delete: '/build/assets/static/delete.png'
+                region: '/build/assets/static/region/'
+                ui: '/build/assets/static/ui/'
+            map:
+                ext: ['jpg', 'jpeg']
+                sand: '/build/assets/static/map/sand.jpg'
+                sea: '/build/assets/static/map/sea.jpg'
+                upload_path: '/upload/map/'
+            item:
+                ext: ['png']
+                upload_path: '/upload/item/'
+            monster:
+                ext: ['png']
+                upload_path: '/upload/monster/'
+            screenshot:
+                ext: ['jpg', 'jpeg', 'png']
+                upload_path: '/upload/screenshot/'
+                thumbnail_path: '/upload/screenshot/thumbnail/'
+            worldmark:
+                ext: ['png']
+                upload_path: '/upload/worldmark/'
+        upload:
+            map:
+                ext: ['jpg', 'jpeg']
+                path: '/upload/map/'
+                thumbnail: '/upload/map/thumbnail/'
+
+when@test:
+    twig:
+        strict_variables: true

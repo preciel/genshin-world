@@ -1,0 +1,18 @@
+{{ form_start(form) }}
+    <div class="sp_form-row__text">
+        {{ form_label(form.name) }}
+        {{ form_widget(form.name) }}
+    </div>
+    <div class="sp_form-row__text">
+        {{ form_label(form.slug) }}
+        {{ form_widget(form.slug) }}
+    </div>
+    <div class="sp_form-row__button">
+        <a class="sp_button" href="{{ path('bo_monster_category_index') }}" data-type="cancel">
+            <span>Cancel</span>
+        </a>
+        <button class="sp_button" data-type="validate" type="submit">
+            <span>Save</span>
+        </button>
+    </div>
+{{ form_end(form) }}

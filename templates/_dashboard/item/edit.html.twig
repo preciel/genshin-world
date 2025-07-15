@@ -1,0 +1,11 @@
+{% extends '_dashboard/base.html.twig' %}
+
+{% block page_content %}
+    <h1>Edit Item</h1>
+
+    {{ include('_dashboard/item/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('bo_item_index', {'itemCategoryId': itemCategory.id}) }}">back to list</a>
+
+    {{ include('_dashboard/item/_delete_form.html.twig') }}
+{% endblock %}
